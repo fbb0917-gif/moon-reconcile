@@ -1,0 +1,17 @@
+// Generated file, DON'T EDIT IT
+package "fbb0917-gif/moon-reconcile"
+
+import {
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn reconcile(String, String, String) -> Result[@json.Json, String]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits
