@@ -1,0 +1,6 @@
+import {
+  "fbb0917-gif/moon-reconcile" @reconcile,
+  "moonbitlang/core/env",
+}
+
+pkgtype(kind: "executable")
