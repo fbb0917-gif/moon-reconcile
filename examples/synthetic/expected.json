@@ -1,0 +1,114 @@
+{
+    "rows": [
+        {
+            "order_id": "O-001",
+            "order_cents": 10000,
+            "refund_cents": 2000,
+            "receipt_cents": 8000,
+            "expected_cents": 8000,
+            "difference_cents": 0,
+            "status": "balanced",
+            "order_rows": [
+                2
+            ],
+            "refund_rows": [
+                2
+            ],
+            "receipt_rows": [
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "order_id": "O-002",
+            "order_cents": 8000,
+            "refund_cents": 1000,
+            "receipt_cents": 6500,
+            "expected_cents": 7000,
+            "difference_cents": -500,
+            "status": "short",
+            "order_rows": [
+                3
+            ],
+            "refund_rows": [
+                3
+            ],
+            "receipt_rows": [
+                5
+            ]
+        },
+        {
+            "order_id": "O-003",
+            "order_cents": 5000,
+            "refund_cents": 0,
+            "receipt_cents": 5100,
+            "expected_cents": 5000,
+            "difference_cents": 100,
+            "status": "over",
+            "order_rows": [
+                4
+            ],
+            "refund_rows": [],
+            "receipt_rows": [
+                6
+            ]
+        },
+        {
+            "order_id": "O-004",
+            "order_cents": 4000,
+            "refund_cents": 0,
+            "receipt_cents": 3500,
+            "expected_cents": 4000,
+            "difference_cents": -500,
+            "status": "needs_review",
+            "order_rows": [
+                5
+            ],
+            "refund_rows": [
+                4,
+                5
+            ],
+            "receipt_rows": [
+                7
+            ]
+        }
+    ],
+    "issues": [
+        {
+            "code": "conflicting_duplicate",
+            "source": "refunds",
+            "rows": [
+                4,
+                5
+            ],
+            "id": "RF-03",
+            "order_ids": [
+                "O-004"
+            ]
+        },
+        {
+            "code": "orphan_receipt",
+            "source": "receipts",
+            "rows": [
+                8
+            ],
+            "id": "RC-06",
+            "order_ids": [
+                "MISSING"
+            ]
+        },
+        {
+            "code": "exact_duplicate",
+            "source": "receipts",
+            "rows": [
+                3,
+                4
+            ],
+            "id": "RC-02",
+            "order_ids": [
+                "O-001"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,5 @@
+refund_id,order_id,amount_cents
+RF-01,O-001,2000
+RF-02,O-002,1000
+RF-03,O-004,500
+RF-03,O-004,600
