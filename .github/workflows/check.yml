@@ -17,6 +17,17 @@ jobs:
         with:
           node-version: 24
       - uses: hustcer/setup-moonbit@v1.22
+        if: runner.os != 'Windows'
+      - name: Install MoonBit on Windows
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:MOON_TOOLCHAIN_ROOT = Join-Path $env:RUNNER_TEMP 'moonbit'
+          $installer = Invoke-RestMethod 'https://cli.moonbitlang.com/install/powershell.ps1'
+          & ([ScriptBlock]::Create($installer))
+          $bin = Join-Path $env:MOON_TOOLCHAIN_ROOT 'bin'
+          if (-not (Test-Path (Join-Path $bin 'moon.exe'))) { throw 'MoonBit executable missing after installation' }
+          $bin >> $env:GITHUB_PATH
       - run: moon version --all
       - run: moon check --target js --deny-warn
       - run: moon test --target js --deny-warn
